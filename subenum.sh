@@ -146,11 +146,11 @@ EXCLUDE() {
 OUT(){
 	[ "$silent" == False ] && { 
 		[ -n "$1" ] && out="$1" || out="$domain-$(date +'%Y-%m-%d').txt"
-		sort -u tmp-* > $out
+		sort -u tmp-*-"$domain" > $out
 		echo -e $green"[+] The Final Results:$end $(wc -l $out)"
 		[ $resolve == True ] && ALIVE "$out" "$domain"
 
-		[ $delete == True ] && rm tmp-*	
+		[ $delete == True ] && rm tmp-*-"$domain"
 	}
 }
 
